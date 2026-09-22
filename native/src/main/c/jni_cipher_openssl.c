@@ -1,4 +1,5 @@
 #include <jni.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 #include <openssl/evp.h>
@@ -48,7 +49,7 @@ Java_com_velocitypowered_natives_encryption_OpenSslCipherImpl_init(JNIEnv *env,
         throwException(env, "java/security/GeneralSecurityException", "openssl initialize cipher");
         return 0;
     }
-    return (jlong) ctx;
+    return (jlong) (intptr_t) ctx;
 }
 
 JNIEXPORT void JNICALL
@@ -56,7 +57,7 @@ Java_com_velocitypowered_natives_encryption_OpenSslCipherImpl_free(JNIEnv *env,
     jclass clazz,
     jlong ptr)
 {
-    EVP_CIPHER_CTX_free((EVP_CIPHER_CTX *) ptr);
+    EVP_CIPHER_CTX_free((EVP_CIPHER_CTX *) (intptr_t) ptr);
 }
 
 JNIEXPORT void JNICALL
@@ -67,5 +68,6 @@ Java_com_velocitypowered_natives_encryption_OpenSslCipherImpl_process(JNIEnv *en
     jint len,
     jlong dest)
 {
-    EVP_CipherUpdate((EVP_CIPHER_CTX*) ptr, (byte*) dest, &len, (byte*) source, len);
+    EVP_CipherUpdate((EVP_CIPHER_CTX *) (intptr_t) ptr, (byte *) (intptr_t) dest, &len,
+        (byte *) (intptr_t) source, len);
 }

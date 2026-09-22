@@ -1,6 +1,7 @@
 #include <assert.h>
 #include <jni.h>
 #include <stdbool.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <libdeflate.h>
 #include "jni_util.h"
@@ -16,7 +17,7 @@ Java_com_velocitypowered_natives_compression_NativeZlibInflate_init(JNIEnv *env,
         return 0;
     }
 
-    return (jlong) decompress;
+    return (jlong) (intptr_t) decompress;
 }
 
 JNIEXPORT void JNICALL
@@ -24,7 +25,7 @@ Java_com_velocitypowered_natives_compression_NativeZlibInflate_free(JNIEnv *env,
     jclass clazz,
     jlong ctx)
 {
-    libdeflate_free_decompressor((struct libdeflate_decompressor *) ctx);
+    libdeflate_free_decompressor((struct libdeflate_decompressor *) (intptr_t) ctx);
 }
 
 JNIEXPORT jboolean JNICALL
@@ -36,9 +37,9 @@ Java_com_velocitypowered_natives_compression_NativeZlibInflate_process(JNIEnv *e
     jlong destinationAddress,
     jint destinationLength)
 {
-    struct libdeflate_decompressor *decompress = (struct libdeflate_decompressor *) ctx;
-    enum libdeflate_result result = libdeflate_zlib_decompress(decompress, (void *) sourceAddress,
-        sourceLength, (void *) destinationAddress, destinationLength, NULL);
+    struct libdeflate_decompressor *decompress = (struct libdeflate_decompressor *) (intptr_t) ctx;
+    enum libdeflate_result result = libdeflate_zlib_decompress(decompress, (void *) (intptr_t) sourceAddress,
+        sourceLength, (void *) (intptr_t) destinationAddress, destinationLength, NULL);
 
     switch (result) {
         case LIBDEFLATE_SUCCESS:

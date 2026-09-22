@@ -15,6 +15,7 @@ CommonCrypto library.
 
 - Linux x86_64
 - Linux aarch64
+- Linux ppc (32-bit big-endian PowerPC, e.g. the Nintendo Wii; glibc and OpenSSL 3.x.x only)
 - macOS aarch64 ("Apple Silicon")
 
 For Linux platforms, we provide two versions of the native library: one built against OpenSSL 1.1.x and one built against OpenSSL 3.x.x.
@@ -35,6 +36,9 @@ To build the native libraries, you need to have Docker installed and have it set
 ```
 
 This will build the native libraries for both OpenSSL 1.1.x and OpenSSL 3.x.x on both x86_64 and aarch64.
+
+Docker has no `linux/ppc` platform, so the ppc natives are cross-compiled from an x86_64 Debian 13 image
+(`build-support/debian-trixie-ppc.Dockerfile`) using `build-support/compile-linux-ppc.sh`.
 
 ### On macOS
 

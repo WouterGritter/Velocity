@@ -46,3 +46,11 @@ for arch in "${ARCHS[@]}"; do
     $CONTAINER_ENGINE run --rm --pull=never -v "$(pwd)":/app --platform linux/${arch} velocity-native-build:$variant-$arch /bin/bash -c "cd /app && ./build-support/compile-linux-compress.sh"
   done
 done
+
+# Docker has no linux/ppc platform, so 32-bit PowerPC is cross-compiled from an x86_64 image.
+echo "Building cross-compilation image for ppc..."
+$CONTAINER_ENGINE build -t velocity-native-build:debian-trixie-ppc --platform linux/amd64 \
+  -f build-support/debian-trixie-ppc.Dockerfile .
+
+echo "Building natives for ppc..."
+$CONTAINER_ENGINE run --rm --pull=never -v "$(pwd)":/app --platform linux/amd64 velocity-native-build:debian-trixie-ppc /bin/bash -c "cd /app && ./build-support/compile-linux-ppc.sh"

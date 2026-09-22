@@ -29,6 +29,7 @@ public class NativeConstraints {
   private static final boolean NATIVES_ENABLED = !Boolean.getBoolean("velocity.natives-disabled");
   private static final boolean IS_AMD64;
   private static final boolean IS_AARCH64;
+  private static final boolean IS_PPC;
   private static final boolean CAN_GET_MEMORYADDRESS;
   private static final boolean IS_LINUX;
   private static final boolean IS_MUSL_LIBC;
@@ -44,6 +45,8 @@ public class NativeConstraints {
     String osArch = System.getProperty("os.arch", "");
     IS_AMD64 = osArch.equals("amd64") || osArch.equals("x86_64");
     IS_AARCH64 = osArch.equals("aarch64") || osArch.equals("arm64");
+    // 32-bit big-endian PowerPC (e.g. the Nintendo Wii running wii-linux)
+    IS_PPC = osArch.equals("ppc") || osArch.equals("powerpc");
 
     IS_LINUX = System.getProperty("os.name", "").equalsIgnoreCase("Linux");
 
@@ -82,6 +85,9 @@ public class NativeConstraints {
 
   static final BooleanSupplier LINUX_AARCH64_MUSL = () -> NATIVE_BASE.getAsBoolean()
       && IS_LINUX && IS_AARCH64 && IS_MUSL_LIBC;
+
+  static final BooleanSupplier LINUX_PPC = () -> NATIVE_BASE.getAsBoolean()
+      && IS_LINUX && IS_PPC && !IS_MUSL_LIBC;
 
   static final BooleanSupplier MACOS_AARCH64 = () -> NATIVE_BASE.getAsBoolean()
       && System.getProperty("os.name", "").equalsIgnoreCase("Mac OS X")

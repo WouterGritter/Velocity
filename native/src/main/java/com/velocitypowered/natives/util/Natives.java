@@ -98,6 +98,11 @@ public class Natives {
               "libdeflate (Linux aarch64, musl)",
               LibdeflateVelocityCompressor.FACTORY), // compiled with Alpine 3.18
 
+          new NativeCodeLoader.Variant<>(NativeConstraints.LINUX_PPC,
+              copyAndLoadNative("/linux_ppc/velocity-compress.so"),
+              "libdeflate (Linux ppc)",
+              LibdeflateVelocityCompressor.FACTORY), // cross-compiled with Debian 13
+
           new NativeCodeLoader.Variant<>(NativeConstraints.MACOS_AARCH64,
               copyAndLoadNative("/macos_arm64/velocity-compress.dylib"),
               "libdeflate (macOS ARM64 / Apple Silicon)",
@@ -134,6 +139,10 @@ public class Natives {
           new NativeCodeLoader.Variant<>(NativeConstraints.LINUX_AARCH64_MUSL,
               copyAndLoadNative("/linux_aarch64/velocity-cipher-ossl30x-musl.so"),
               "OpenSSL 3.x.x (Linux aarch64, musl)", NativeVelocityCipher.FACTORY), // Alpine 3.18
+
+          new NativeCodeLoader.Variant<>(NativeConstraints.LINUX_PPC,
+              copyAndLoadNative("/linux_ppc/velocity-cipher-ossl30x.so"),
+              "OpenSSL 3.x.x (Linux ppc)", NativeVelocityCipher.FACTORY), // Debian 13 cross
 
           new NativeCodeLoader.Variant<>(NativeConstraints.MACOS_AARCH64,
               copyAndLoadNative("/macos_arm64/velocity-cipher.dylib"),
